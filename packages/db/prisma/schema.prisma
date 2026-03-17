@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URL")
+}
+
+enum ScanStatus {
+  queued
+  running
+  complete
+  failed
+}
+
+enum WcagLevel {
+  A
+  AA
+  AAA
+}
+
+model User {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  email     String    @unique
+  passwordHash String?
+  createdAt DateTime  @default(now())
+  projects  Project[]
+}
+
+model Project {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  userId    String   @db.ObjectId
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  scans     Scan[]
+
+  @@index([userId])
+}
+
+model Scan {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  url        String
+  status     ScanStatus  @default(queued)
+  projectId  String      @db.ObjectId
+  createdAt  DateTime    @default(now())
+  project    Project     @relation(fields: [projectId], references: [id])
+  violations Violation[]
+
+  @@index([projectId])
+}
+
+model Violation {
+  id             String          @id @default(auto()) @map("_id") @db.ObjectId
+  scanId         String          @db.ObjectId
+  type           String
+  wcagLevel      WcagLevel
+  selector       String
+  impact         String
+  scan           Scan            @relation(fields: [scanId], references: [id])
+  fix            Fix?
+  contrastResult ContrastResult?
+
+  @@index([scanId])
+}
+
+model Fix {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  violationId String    @unique @db.ObjectId
+  codeBefore  String
+  codeAfter   String
+  description String
+  violation   Violation @relation(fields: [violationId], references: [id])
+}
+
+model ContrastResult {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  violationId String    @unique @db.ObjectId
+  ratio       Float
+  required    Float
+  fg          String
+  bg          String
+  violation   Violation @relation(fields: [violationId], references: [id])
+}

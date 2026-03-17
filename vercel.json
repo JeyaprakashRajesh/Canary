@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build --workspace @canary/web",
+  "devCommand": "npm run dev --workspace @canary/web",
+  "installCommand": "npm ci",
+  "framework": "nextjs"
+}

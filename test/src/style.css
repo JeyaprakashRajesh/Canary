@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+.muted-1 {
+  color: #bdbdbd;
+  background: #ffffff;
+}
+
+.muted-2 {
+  color: #d0d0d0;
+  background: #ffffff;
+}
+
+.muted-3 {
+  color: #c8c8c8;
+  background: #ffffff;
+}
+
+.fixed-good {
+  color: #1f2937;
+  background: #ffffff;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+}
